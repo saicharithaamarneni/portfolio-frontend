@@ -1,43 +1,30 @@
-async function loadProjects(){
-
-    try{
-
-        const response = await fetch("http://localhost:5000/projects");
-
-        const projects = await response.json();
-
-        const projectList = document.getElementById("project-list");
-
-        projectList.innerHTML = "";
-
-        projects.forEach(project => {
-
-            const div = document.createElement("div");
-
-            div.classList.add("project-card");
-
-            div.innerHTML = `
-
-                <h3>${project.title}</h3>
-
-                <p>${project.description}</p>
-
-                <strong>Technologies:</strong> ${project.tech}
-
-            `;
-
-            projectList.appendChild(div);
-
-        });
-
+const projects = [
+    {
+        title: "Portfolio Website",
+        description: "Full Stack Personal Portfolio Website",
+        tech: "HTML, CSS, JavaScript"
+    },
+    {
+        title: "Placement Prediction System",
+        description: "ML based placement prediction project",
+        tech: "Python, Flask, Machine Learning"
     }
+];
 
-    catch(error){
+const projectList = document.getElementById("project-list");
 
-        console.log("Error Fetching Projects:", error);
+projects.forEach(project => {
 
-    }
+    const projectCard = document.createElement("div");
 
-}
+    projectCard.classList.add("project-card");
 
-loadProjects();
+    projectCard.innerHTML = `
+        <h3>${project.title}</h3>
+        <p>${project.description}</p>
+        <p><strong>Tech:</strong> ${project.tech}</p>
+    `;
+
+    projectList.appendChild(projectCard);
+
+});
